@@ -1,6 +1,7 @@
 "use client";
 
 import Button from "@/components/Button";
+import { SUPPORT_EMAIL } from "@/lib/support-email";
 import { sendContactInquiry } from "@/actions/email/contact";
 import { ContactSchema, type ContactFormValues } from "@/schema/contact";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -235,7 +236,7 @@ const ContactSection = () => {
           {[
             ["📍", "Location", "Calgary, High River & surrounding area"],
             ["📸", "Instagram", "@resin_by_tanvi"],
-            ["📧", "Email", "hello@resinartbytanvi.com"],
+            ["📧", "Email", SUPPORT_EMAIL],
           ].map(([icon, label, val]) => (
             <div
               key={label}
