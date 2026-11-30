@@ -12,6 +12,7 @@ import { calculateCanadianTax, type TaxLineType } from "@/lib/tax/canada";
 import { centsToDecimalString, toCents } from "@/lib/money";
 import { checkRateLimitByIp, rateLimitMessage } from "@/lib/rate-limit";
 import {
+  sendAdminOrderEmail,
   sendOrderConfirmationEmail,
   sendOrderStatusEmail,
 } from "./email/order";
@@ -568,8 +569,7 @@ export const createOrder = async (
 
   updateTag(CACHE.PRODUCT);
 
-  // Fire-and-forget: email failure must never roll back a successful order
-  sendOrderConfirmationEmail({
+  const emailPayload = {
     toName: data.customerName,
     toEmail: data.customerEmail,
     orderNumber: reserved.orderNumber,
@@ -595,7 +595,15 @@ export const createOrder = async (
       country: data.country,
     },
     receiptUrl: charge.receiptUrl ?? null,
-  }).catch((err) => console.error("[email] Order confirmation failed:", err));
+  };
+
+  // Fire-and-forget: email failure must never roll back a successful order
+  sendOrderConfirmationEmail(emailPayload).catch((err) =>
+    console.error("[email] Order confirmation failed:", err),
+  );
+  sendAdminOrderEmail(emailPayload).catch((err) =>
+    console.error("[email] Admin order alert failed:", err),
+  );
 
   return {
     success: true,
