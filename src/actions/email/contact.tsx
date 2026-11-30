@@ -1,5 +1,6 @@
 "use server";
 
+import { SUPPORT_EMAIL } from "@/lib/support-email";
 import ContactInquiryEmail from "@/components/email-templates/contact/ContactInquiryEmail";
 import { ContactSchema } from "@/schema/contact";
 import { ContactActionArgs } from "@/types/contact";
@@ -21,7 +22,7 @@ export const sendContactInquiry = async (
     return { success: false, message: rateLimitMessage(limit.retryAfterSeconds) };
   }
 
-  const supportEmail = process.env.SUPPORT_EMAIL ?? "support@example.com";
+  const supportEmail = SUPPORT_EMAIL;
   const fromEmail = process.env.FROM_EMAIL ?? "noreply@example.com";
 
   const emailSubject = parsed.data.subject
