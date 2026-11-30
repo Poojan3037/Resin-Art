@@ -15,7 +15,10 @@ import { WorkshopSchema } from "@/schema/workshop";
 import { calculateCanadianTax, type TaxLineType } from "@/lib/tax/canada";
 import { checkRateLimitByIp, rateLimitMessage } from "@/lib/rate-limit";
 import { getTodayKey, startOfDayUtc } from "@/lib/workshop-date";
-import { sendWorkshopConfirmationEmail } from "./email/workshop";
+import {
+  sendAdminWorkshopBookingEmail,
+  sendWorkshopConfirmationEmail,
+} from "./email/workshop";
 
 const IMAGE_ORDER_BY = [
   { isPrimary: "desc" as const },
@@ -624,7 +627,7 @@ export const bookWorkshop = async (
   updateTag(CACHE.WORKSHOP);
 
   // Fire-and-forget: email failure must never roll back a successful booking
-  sendWorkshopConfirmationEmail({
+  const emailPayload = {
     toName: booking.name,
     toEmail: booking.email,
     seats: booking.seats,
@@ -643,8 +646,17 @@ export const bookWorkshop = async (
       price: workshop.priceCents / 100,
     },
     receiptUrl: payment.receiptUrl,
-  }).catch((err) =>
+  };
+  sendWorkshopConfirmationEmail(emailPayload).catch((err) =>
     console.error("[email] Workshop confirmation failed:", err),
+  );
+  sendAdminWorkshopBookingEmail({
+    ...emailPayload,
+    phone: booking.phone,
+    registrationId,
+    workshopId,
+  }).catch((err) =>
+    console.error("[email] Admin booking alert failed:", err),
   );
 
   return { success: true, message: "Booking successful!" };
