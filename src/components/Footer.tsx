@@ -2,6 +2,7 @@
 
 import { NAV_LINKS } from "@/constants/routes";
 import Image from "next/image";
+import { SUPPORT_PHONE_DISPLAY, SUPPORT_PHONE_TEL } from "@/lib/support-email";
 import Link from "next/link";
 import InstagramIcon from "./icons/InstagramIcon";
 import FacebookIcon from "./icons/FacebookIcon";
@@ -71,10 +72,10 @@ const Footer = () => {
             <li className="flex items-center gap-2">
               <span>📞</span>
               <a
-                href="tel:+14035550192"
+                href={`tel:${SUPPORT_PHONE_TEL}`}
                 className="hover:text-gold transition-colors duration-200"
               >
-                +1 (403) 555-0192
+                {SUPPORT_PHONE_DISPLAY}
               </a>
             </li>
             <li className="flex items-center gap-2">
