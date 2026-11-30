@@ -80,10 +80,10 @@ const Footer = () => {
             <li className="flex items-center gap-2">
               <span>📧</span>
               <a
-                href="mailto:hello@resinbytanvi.ca"
+                href="mailto:shahtanvi19987@gmail.com"
                 className="hover:text-gold transition-colors duration-200"
               >
-                hello@resinbytanvi.ca
+                shahtanvi19987@gmail.com
               </a>
             </li>
           </ul>
