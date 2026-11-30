@@ -1,3 +1,4 @@
+import { SUPPORT_EMAIL } from "@/lib/support-email";
 import {
   Html,
   Head,
@@ -78,7 +79,7 @@ const ContactInquiryEmail = ({ name, email, message, subject }: PropsType) => {
 
           <Section style={footer}>
             <Text style={footerCopy}>
-              Resin Art by Tanvi · hello@resinartbytanvi.com
+              Resin Art by Tanvi · {SUPPORT_EMAIL}
             </Text>
           </Section>
         </Container>
