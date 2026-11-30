@@ -1,5 +1,6 @@
 "use server";
 
+import { SUPPORT_EMAIL } from "@/lib/support-email";
 import AnnouncementEmail from "@/components/email-templates/announcement/AnnouncementEmail";
 import type { AnnouncementEmailProps } from "@/types/subscriber";
 import { render } from "@react-email/render";
@@ -29,7 +30,7 @@ export const sendAnnouncementEmails = async ({
   recipients: string[];
   announcement: AnnouncementEmailProps;
 }): Promise<AnnouncementSendResultType> => {
-  const supportEmail = process.env.SUPPORT_EMAIL ?? "support@example.com";
+  const supportEmail = SUPPORT_EMAIL;
   const fromEmail = process.env.FROM_EMAIL ?? "noreply@example.com";
 
   const subject =
