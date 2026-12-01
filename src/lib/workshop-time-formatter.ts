@@ -12,5 +12,6 @@ export const formatWorkshopDate = (date: string | Date) => {
     month: "short",
     day: "numeric",
     year: "numeric",
+    timeZone: "UTC",
   }).format(new Date(date));
 };
