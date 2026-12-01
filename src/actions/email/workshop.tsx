@@ -5,6 +5,7 @@ import { render } from "@react-email/render";
 import { getResend } from "@/lib/resend";
 import AdminWorkshopBookingEmail from "@/components/email-templates/admin/AdminWorkshopBookingEmail";
 import { getAdminNotifyEmail, getSiteUrl } from "@/lib/admin-email";
+import { formatWorkshopDate } from "@/lib/workshop-time-formatter";
 
 export const sendWorkshopConfirmationEmail = async (
   args: SendConfirmationArgs,
@@ -55,7 +56,7 @@ export const sendAdminWorkshopBookingEmail = async (
     <AdminWorkshopBookingEmail
       registrationId={args.registrationId}
       workshopTitle={w.title}
-      workshopDate={new Date(w.date).toDateString()}
+      workshopDate={formatWorkshopDate(w.date)}
       workshopTime={`${w.startTime} ${w.startPeriod} – ${w.endTime} ${w.endPeriod}`}
       location={w.location}
       customerName={args.toName}
